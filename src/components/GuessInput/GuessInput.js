@@ -15,8 +15,10 @@ function GuessInput({ handleChange }) {
   return <>
     <form className="guess-input-wrapper" onSubmit={event => {
       event.preventDefault();
-      handleChange(newGuess);
-      setNewGuess('');
+      if (newGuess.length === 5) {
+        handleChange(newGuess);
+        setNewGuess('');
+      }
     }}>
       <label htmlFor="guess-input">Enter guess:</label>
       <input
