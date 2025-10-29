@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { sample, range } from '../../utils';
+import { checkGuess } from '../../game-helpers'
 import { WORDS } from '../../data';
 import { NUM_OF_GUESSES_ALLOWED } from '../../constants'
 import Guess from '../Guess';
@@ -13,6 +14,7 @@ const defaultState = range(NUM_OF_GUESSES_ALLOWED).map(x => ({ id: x, value: '' 
 console.info({ answer });
 
 function Game() {
+  const [numOfGuessesMade, setNumOfGuessesMade] = React.useState(0);
   const [guesses, setGuesses] = React.useState(defaultState);
 
   function handleInputChange(newGuess) {
@@ -20,14 +22,18 @@ function Game() {
       window.alert('No value in input');
     }
 
-    const nextGuesses = [...guesses, { id: crypto.randomUUID(), value: newGuess }];
+    const nextGuesses = [...guesses]
+    nextGuesses[numOfGuessesMade] = { id: crypto.randomUUID(), value: newGuess };
+
     setGuesses(nextGuesses);
+    setNumOfGuessesMade(numOfGuessesMade + 1);
   }
 
   return <>
     <div className="guess-results">
       {guesses.map(guess => {
-        return <Guess key={guess.id} guess={guess.value} />
+        const validatedGuess = checkGuess(guess.value, answer)
+        return <Guess key={guess.id} guess={validatedGuess} />
       })}
     </div>
     <GuessInput handleChange={handleInputChange}/>

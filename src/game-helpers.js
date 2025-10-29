@@ -21,6 +21,7 @@ export function checkGuess(guess, answer) {
   for (let i = 0; i < guessChars.length; i++) {
     if (guessChars[i] === answerChars[i]) {
       result[i] = {
+        id: crypto.randomUUID(),
         letter: guessChars[i],
         status: 'correct',
       };
@@ -46,6 +47,7 @@ export function checkGuess(guess, answer) {
     }
 
     result[i] = {
+      id: crypto.randomUUID(),
       letter: guessChars[i],
       status,
     };

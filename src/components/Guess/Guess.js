@@ -1,20 +1,24 @@
 import React from 'react';
 
 const defaultGuess = (
-  <p className="guess">
+  <>
     <span className="cell"></span>
     <span className="cell"></span>
     <span className="cell"></span>
     <span className="cell"></span>
     <span className="cell"></span>
-  </p>
+  </>
 );
 
 function Guess({ guess }) {
-  console.log({guess})
-  return guess ? 
-    guess.split('').map(letter => <span className="cell">{letter}</span>) :
-    defaultGuess
+  return (
+    <p className="guess">
+      {guess ? guess.map(position => (
+        <span key={position.id} className={`cell ${position.status}`}>{position.letter}</span>
+      )) :
+    defaultGuess}
+    </p>
+  )    
 }
 
 export default Guess;
