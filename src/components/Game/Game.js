@@ -1,16 +1,19 @@
 import React from 'react';
 
-import { sample } from '../../utils';
+import { sample, range } from '../../utils';
 import { WORDS } from '../../data';
+import { NUM_OF_GUESSES_ALLOWED } from '../../constants'
+import Guess from '../Guess';
 import GuessInput from '../GuessInput';
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
+const defaultState = range(NUM_OF_GUESSES_ALLOWED).map(x => ({ id: x, value: '' }))
 // To make debugging easier, we'll log the solution in the console.
 console.info({ answer });
 
 function Game() {
-  const [guesses, setGuesses] = React.useState([]);
+  const [guesses, setGuesses] = React.useState(defaultState);
 
   function handleInputChange(newGuess) {
     if (!newGuess.length) {
@@ -24,7 +27,7 @@ function Game() {
   return <>
     <div className="guess-results">
       {guesses.map(guess => {
-        return <p key={guess.id} className="guess">{guess.value}</p>
+        return <Guess key={guess.id} guess={guess.value} />
       })}
     </div>
     <GuessInput handleChange={handleInputChange}/>
