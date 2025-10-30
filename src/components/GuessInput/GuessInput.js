@@ -1,6 +1,6 @@
 import React from 'react';
 
-function GuessInput({ handleChange }) {
+function GuessInput({ handleChange, disabled }) {
   const [newGuess, setNewGuess] = React.useState('');
 
   function handleInputChange(event) {
@@ -27,6 +27,7 @@ function GuessInput({ handleChange }) {
         value={newGuess}
         maxLength={5}
         onChange={handleInputChange}
+        disabled={disabled}
       />
     </form>
   </>;
